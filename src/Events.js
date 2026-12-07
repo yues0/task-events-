@@ -1,36 +1,80 @@
-/*
-   1. Создайте функцию createButton(). Необходимо, чтобы эта функция осуществила вставку в body тег button с текстом: "Удали меня".
-      При клике по button удалить этот button.
-*/
-export function createButton() {}
+/**
+ * 1. Создание кнопки, которая удаляет сама себя
+ */
+export function createButton() {
+    const button = document.createElement('button');
+    button.textContent = 'Удали меня';
 
-/*
-   2. Создайте функцию createArrList(arr), в которую передается 1 параметр: arr - массив строк.
-      Функция выводит этот массив в виде маркированного списка внутри тега body.
-      При наведении курсора мыши на элемент списка у этого элемента создается атрибут title, в котором записан его текст.
-*/
-export function createArrList(arr) {}
+    button.addEventListener('click', () => {
+        button.remove();
+    });
 
-/*
-   3. Создайте функцию createLink(), которая сгенерирует следующую разметку и вставит ее в body:
+    document.body.append(button);
+}
 
-      <a href="https://tensor.ru/">tensor</a>
+/**
+ * 2. Создание списка из массива строк с атрибутом title при наведении
+ */
+export function createArrList(arr) {
+    const ul = document.createElement('ul');
 
-      При первом клике по ссылке в конец ее текста через пробел дописывается ее href.
-      При следующем клике происходит действие по умолчанию (переход по ссылке в текущей вкладке).
-*/
-export function createLink() {}
+    arr.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
 
-/*
-   4. Создайте функцию createList(), которая сгенерирует следующую разметку и вставит ее в body:
+        // Атрибут title добавляем ТОЛЬКО при наведении
+        li.addEventListener('mouseover', () => {
+            li.title = text;
+        });
 
-      <ul>
-         <li>Пункт</li>
-      </ul>
-      <button>Добавить пункт</button>
+        ul.append(li);
+    });
 
-      При клике по элементу li ему в конец текста добавляется восклицательный знак.
-      При клике по button в конец списка добавляется новый элемент li с текстом: "Пункт".
-      Клик по новому li также добавляет восклицательный знак в конец текста.
-*/
-export function createList() {}
+    document.body.append(ul);
+}
+
+/**
+ * 3. Создание ссылки с логикой изменения текста при первом клике
+ */
+export function createLink() {
+    const a = document.createElement('a');
+    a.href = 'https://tensor.ru/';
+    a.textContent = 'tensor';
+
+    a.addEventListener('click', function handler(e) {
+        e.preventDefault();
+        a.textContent = `${a.textContent} ${a.href}`;
+        a.removeEventListener('click', handler);
+    });
+
+    document.body.append(a);
+}
+
+/**
+ * 4. Создание списка с кнопкой добавления и обработчиками
+ */
+export function createList() {
+    const ul = document.createElement('ul');
+    const li = document.createElement('li');
+    li.textContent = 'Пункт';
+    ul.append(li);
+
+    const button = document.createElement('button');
+    button.textContent = 'Добавить пункт';
+
+    const addExclamation = (e) => {
+        e.target.textContent += '!';
+    };
+
+    li.addEventListener('click', addExclamation);
+
+    button.addEventListener('click', () => {
+        const newLi = document.createElement('li');
+        newLi.textContent = 'Пункт';
+        newLi.addEventListener('click', addExclamation);
+        ul.append(newLi);
+    });
+
+    document.body.append(ul);
+    document.body.append(button);
+}
